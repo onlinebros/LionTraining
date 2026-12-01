@@ -1,0 +1,1473 @@
+{
+  "rule": "plasmaguard-join-order-monthly-2026-11",
+  "note": "The five PlasmaGuard orders to 2 Nov 2026 under the monthly join-order rotation (position only), as reviewed in the commission run mock-up. Each order: $3,000 = these lines + the $500 launch-special place already credited.",
+  "orders": [
+    {
+      "lead": 8,
+      "lines": [
+        {
+          "line": "direct",
+          "payee": 5,
+          "amount": 1000,
+          "reason": "Leszek Kudla's own purchase; you are his sponsor"
+        },
+        {
+          "line": "pay_field_1",
+          "payee": 5,
+          "amount": 500,
+          "reason": "Leszek Kudla is #6 of 6 in your lineup (Pay Field 1 team)"
+        },
+        {
+          "line": "owner_share",
+          "payee": 4,
+          "amount": 180.0,
+          "reason": "22.5% of $800.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 5,
+          "amount": 180.0,
+          "reason": "22.5% of $800.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 6,
+          "amount": 180.0,
+          "reason": "22.5% of $800.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 7,
+          "amount": 180.0,
+          "reason": "22.5% of $800.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": "thomasgallagher66@icloud.com",
+          "amount": 80.0,
+          "reason": "10% of $800.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "operations",
+          "amount": 200,
+          "reason": "Kept by Q3 for operating costs"
+        }
+      ],
+      "evidence": {
+        "order": {
+          "lead": 8,
+          "came_in": "2026-09-19 17:41:58 UTC",
+          "buyer": {
+            "id": 2608714,
+            "name": "Leszek Kudla"
+          },
+          "kind": "own purchase"
+        },
+        "rule": "Lineups in order of when each person officially joined (claimed their spot or signed up); unclaimed spots skipped. Places 1-2 qualifying, 3+ Pay Field 1. Front place moves to the end on the 25th of each month from 2026-10-25. Pay Field 1 open with 3 or more in the lineup; each further field opens for each person inside your Pay Field 1 lines with their own Pay Field 1 open.",
+        "upline": [
+          {
+            "id": 2608714,
+            "name": "Leszek Kudla",
+            "status": "active",
+            "role": "buyer"
+          },
+          {
+            "id": 5,
+            "name": "Michael Stern",
+            "status": "active",
+            "role": "direct"
+          },
+          {
+            "id": 2,
+            "name": "Quantum 3 Solution",
+            "status": "active",
+            "role": "unilevel_1"
+          }
+        ],
+        "lineups": [
+          {
+            "upline": {
+              "id": 5,
+              "name": "Michael Stern"
+            },
+            "line": {
+              "id": 2608714,
+              "name": "Leszek Kudla"
+            },
+            "position": 6,
+            "size": 6,
+            "status": "pay_field_1",
+            "pf1_open": true,
+            "pf1_opened": {
+              "at": "2026-09-18 23:45:22 UTC",
+              "by": "Quang N Dang"
+            },
+            "rotations": [],
+            "entries": [
+              {
+                "pos": 1,
+                "id": 1305512,
+                "name": "PAUL TAIRA",
+                "joined": "2026-09-18 18:56:16 UTC",
+                "how": "claimed spot",
+                "via": null,
+                "role": "qualifying"
+              },
+              {
+                "pos": 2,
+                "id": 2116241,
+                "name": "Brennys Alexander Aguilar",
+                "joined": "2026-09-18 21:08:46 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-68963",
+                "role": "qualifying"
+              },
+              {
+                "pos": 3,
+                "id": 1497180,
+                "name": "Quang N Dang",
+                "joined": "2026-09-18 23:45:22 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-274",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 4,
+                "id": 1502926,
+                "name": "Regi King",
+                "joined": "2026-09-19 01:02:26 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-4064",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 5,
+                "id": 2608713,
+                "name": "Leszek Kudla",
+                "joined": "2026-09-19 15:20:33 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 6,
+                "id": 2608714,
+                "name": "Leszek Kudla",
+                "joined": "2026-09-19 15:24:08 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              }
+            ]
+          },
+          {
+            "upline": {
+              "id": 2,
+              "name": "Quantum 3 Solution"
+            },
+            "line": {
+              "id": 5,
+              "name": "Michael Stern"
+            },
+            "top": true
+          }
+        ],
+        "pay_fields": [
+          {
+            "field": 1,
+            "to": {
+              "id": 5,
+              "name": "Michael Stern"
+            },
+            "amount": 500,
+            "why": "Leszek Kudla is #6 of 6 in Michael Stern's lineup (Pay Field 1 team)"
+          },
+          {
+            "field": 2,
+            "last": 5,
+            "to": null,
+            "amount": 900,
+            "why": "the next pay field owner up is the top position"
+          }
+        ],
+        "cascade": [],
+        "owners_pool": 800,
+        "read_from_live": "2026-11-25"
+      }
+    },
+    {
+      "lead": 14,
+      "lines": [
+        {
+          "line": "direct",
+          "payee": 5,
+          "amount": 1000,
+          "reason": "Tom Beauchamp's own purchase; the unclaimed spot above him (iHub-2886) is bypassed"
+        },
+        {
+          "line": "pay_field_1",
+          "payee": 5,
+          "amount": 500,
+          "reason": "Tom Beauchamp is #10 of 10 in your lineup (Pay Field 1 team)"
+        },
+        {
+          "line": "owner_share",
+          "payee": 4,
+          "amount": 180.0,
+          "reason": "22.5% of $800.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 5,
+          "amount": 180.0,
+          "reason": "22.5% of $800.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 6,
+          "amount": 180.0,
+          "reason": "22.5% of $800.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 7,
+          "amount": 180.0,
+          "reason": "22.5% of $800.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": "thomasgallagher66@icloud.com",
+          "amount": 80.0,
+          "reason": "10% of $800.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "operations",
+          "amount": 200,
+          "reason": "Kept by Q3 for operating costs"
+        }
+      ],
+      "evidence": {
+        "order": {
+          "lead": 14,
+          "came_in": "2026-09-25 05:03:31 UTC",
+          "buyer": {
+            "id": 1312674,
+            "name": "Tom Beauchamp"
+          },
+          "kind": "own purchase"
+        },
+        "rule": "Lineups in order of when each person officially joined (claimed their spot or signed up); unclaimed spots skipped. Places 1-2 qualifying, 3+ Pay Field 1. Front place moves to the end on the 25th of each month from 2026-10-25. Pay Field 1 open with 3 or more in the lineup; each further field opens for each person inside your Pay Field 1 lines with their own Pay Field 1 open.",
+        "upline": [
+          {
+            "id": 1312674,
+            "name": "Tom Beauchamp",
+            "status": "active",
+            "role": "buyer"
+          },
+          {
+            "id": 1305487,
+            "name": "Spot iHub-2886",
+            "status": "holding",
+            "role": "bypassed"
+          },
+          {
+            "id": 5,
+            "name": "Michael Stern",
+            "status": "active",
+            "role": "direct"
+          },
+          {
+            "id": 2,
+            "name": "Quantum 3 Solution",
+            "status": "active",
+            "role": "unilevel_1"
+          }
+        ],
+        "lineups": [
+          {
+            "upline": {
+              "id": 5,
+              "name": "Michael Stern"
+            },
+            "line": {
+              "id": 1312674,
+              "name": "Tom Beauchamp"
+            },
+            "position": 10,
+            "size": 10,
+            "status": "pay_field_1",
+            "pf1_open": true,
+            "pf1_opened": {
+              "at": "2026-09-18 23:45:22 UTC",
+              "by": "Quang N Dang"
+            },
+            "rotations": [],
+            "entries": [
+              {
+                "pos": 1,
+                "id": 1305512,
+                "name": "PAUL TAIRA",
+                "joined": "2026-09-18 18:56:16 UTC",
+                "how": "claimed spot",
+                "via": null,
+                "role": "qualifying"
+              },
+              {
+                "pos": 2,
+                "id": 2116241,
+                "name": "Brennys Alexander Aguilar",
+                "joined": "2026-09-18 21:08:46 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-68963",
+                "role": "qualifying"
+              },
+              {
+                "pos": 3,
+                "id": 1497180,
+                "name": "Quang N Dang",
+                "joined": "2026-09-18 23:45:22 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-274",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 4,
+                "id": 1502926,
+                "name": "Regi King",
+                "joined": "2026-09-19 01:02:26 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-4064",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 5,
+                "id": 2608713,
+                "name": "Leszek Kudla",
+                "joined": "2026-09-19 15:20:33 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 6,
+                "id": 2608714,
+                "name": "Leszek Kudla",
+                "joined": "2026-09-19 15:24:08 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 7,
+                "id": 2608719,
+                "name": "Ray Simmons",
+                "joined": "2026-09-19 18:55:02 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 8,
+                "id": 2608731,
+                "name": "James F Esposito",
+                "joined": "2026-09-22 16:53:04 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 9,
+                "id": 1415020,
+                "name": "Michael Murphy",
+                "joined": "2026-09-25 00:20:09 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-3326",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 10,
+                "id": 1312674,
+                "name": "Tom Beauchamp",
+                "joined": "2026-09-25 04:48:24 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-2886",
+                "role": "pay_field_1"
+              }
+            ]
+          },
+          {
+            "upline": {
+              "id": 2,
+              "name": "Quantum 3 Solution"
+            },
+            "line": {
+              "id": 5,
+              "name": "Michael Stern"
+            },
+            "top": true
+          }
+        ],
+        "pay_fields": [
+          {
+            "field": 1,
+            "to": {
+              "id": 5,
+              "name": "Michael Stern"
+            },
+            "amount": 500,
+            "why": "Tom Beauchamp is #10 of 10 in Michael Stern's lineup (Pay Field 1 team)"
+          },
+          {
+            "field": 2,
+            "last": 5,
+            "to": null,
+            "amount": 900,
+            "why": "the next pay field owner up is the top position"
+          }
+        ],
+        "cascade": [],
+        "owners_pool": 800,
+        "read_from_live": "2026-11-25"
+      }
+    },
+    {
+      "lead": 37,
+      "lines": [
+        {
+          "line": "direct",
+          "payee": 4,
+          "amount": 1000,
+          "reason": "Duane Sims's own purchase; the unclaimed spot above him (iHub-22701) is bypassed"
+        },
+        {
+          "line": "owner_share",
+          "payee": 4,
+          "amount": 292.5,
+          "reason": "22.5% of $1,300.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 5,
+          "amount": 292.5,
+          "reason": "22.5% of $1,300.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 6,
+          "amount": 292.5,
+          "reason": "22.5% of $1,300.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 7,
+          "amount": 292.5,
+          "reason": "22.5% of $1,300.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": "thomasgallagher66@icloud.com",
+          "amount": 130.0,
+          "reason": "10% of $1,300.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "operations",
+          "amount": 200,
+          "reason": "Kept by Q3 for operating costs"
+        }
+      ],
+      "evidence": {
+        "order": {
+          "lead": 37,
+          "came_in": "2026-10-06 18:07:36 UTC",
+          "buyer": {
+            "id": 1312067,
+            "name": "Duane Sims"
+          },
+          "kind": "own purchase"
+        },
+        "rule": "Lineups in order of when each person officially joined (claimed their spot or signed up); unclaimed spots skipped. Places 1-2 qualifying, 3+ Pay Field 1. Front place moves to the end on the 25th of each month from 2026-10-25. Pay Field 1 open with 3 or more in the lineup; each further field opens for each person inside your Pay Field 1 lines with their own Pay Field 1 open.",
+        "upline": [
+          {
+            "id": 1312067,
+            "name": "Duane Sims",
+            "status": "active",
+            "role": "buyer"
+          },
+          {
+            "id": 1305407,
+            "name": "Spot iHub-22701",
+            "status": "holding",
+            "role": "bypassed"
+          },
+          {
+            "id": 4,
+            "name": "John Crim",
+            "status": "active",
+            "role": "direct"
+          },
+          {
+            "id": 2,
+            "name": "Quantum 3 Solution",
+            "status": "active",
+            "role": "unilevel_1"
+          }
+        ],
+        "lineups": [
+          {
+            "upline": {
+              "id": 4,
+              "name": "John Crim"
+            },
+            "line": {
+              "id": 1312067,
+              "name": "Duane Sims"
+            },
+            "position": 1,
+            "size": 1,
+            "status": "qualifying",
+            "pf1_open": false,
+            "pf1_opened": null,
+            "rotations": [],
+            "entries": [
+              {
+                "pos": 1,
+                "id": 1312067,
+                "name": "Duane Sims",
+                "joined": "2026-09-19 17:15:57 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-22701",
+                "role": "qualifying"
+              }
+            ]
+          },
+          {
+            "upline": {
+              "id": 2,
+              "name": "Quantum 3 Solution"
+            },
+            "line": {
+              "id": 4,
+              "name": "John Crim"
+            },
+            "top": true
+          }
+        ],
+        "pay_fields": [
+          {
+            "field": 1,
+            "last": 5,
+            "to": null,
+            "amount": 1400,
+            "why": "the line is a qualifying place for every upline below the top position"
+          }
+        ],
+        "cascade": [],
+        "owners_pool": 1300,
+        "read_from_live": "2026-11-25"
+      }
+    },
+    {
+      "lead": 45,
+      "lines": [
+        {
+          "line": "direct",
+          "payee": 1521844,
+          "amount": 1000,
+          "reason": "Maynard Stanley Jr's own purchase; you are his sponsor"
+        },
+        {
+          "line": "unilevel_1",
+          "payee": 1305512,
+          "amount": 200,
+          "reason": "Maynard Stanley Jr bought under Colombo DiSalvatore Jr; five unclaimed spots between you are bypassed"
+        },
+        {
+          "line": "unilevel_2",
+          "payee": 5,
+          "amount": 100,
+          "reason": "Maynard Stanley Jr bought two levels below you, under Paul Taira"
+        },
+        {
+          "line": "owner_share",
+          "payee": 4,
+          "amount": 225.0,
+          "reason": "22.5% of $1,000.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 5,
+          "amount": 225.0,
+          "reason": "22.5% of $1,000.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 6,
+          "amount": 225.0,
+          "reason": "22.5% of $1,000.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": 7,
+          "amount": 225.0,
+          "reason": "22.5% of $1,000.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "owner_share",
+          "payee": "thomasgallagher66@icloud.com",
+          "amount": 100.0,
+          "reason": "10% of $1,000.00 left in the owners' pool from this order"
+        },
+        {
+          "line": "operations",
+          "amount": 200,
+          "reason": "Kept by Q3 for operating costs"
+        }
+      ],
+      "evidence": {
+        "order": {
+          "lead": 45,
+          "came_in": "2026-10-09 23:50:26 UTC",
+          "buyer": {
+            "id": 1572568,
+            "name": "Maynard Stanley Jr"
+          },
+          "kind": "own purchase"
+        },
+        "rule": "Lineups in order of when each person officially joined (claimed their spot or signed up); unclaimed spots skipped. Places 1-2 qualifying, 3+ Pay Field 1. Front place moves to the end on the 25th of each month from 2026-10-25. Pay Field 1 open with 3 or more in the lineup; each further field opens for each person inside your Pay Field 1 lines with their own Pay Field 1 open.",
+        "upline": [
+          {
+            "id": 1572568,
+            "name": "Maynard Stanley Jr",
+            "status": "active",
+            "role": "buyer"
+          },
+          {
+            "id": 1521844,
+            "name": "Colombo DiSalvatore Jr",
+            "status": "active",
+            "role": "direct"
+          },
+          {
+            "id": 1472206,
+            "name": "Spot iHub-57238",
+            "status": "holding",
+            "role": "bypassed"
+          },
+          {
+            "id": 1409603,
+            "name": "Spot iHub-38674",
+            "status": "holding",
+            "role": "bypassed"
+          },
+          {
+            "id": 1360449,
+            "name": "Spot iHub-2853",
+            "status": "holding",
+            "role": "bypassed"
+          },
+          {
+            "id": 1330266,
+            "name": "Spot iHub-2651",
+            "status": "holding",
+            "role": "bypassed"
+          },
+          {
+            "id": 1312890,
+            "name": "Spot iHub-2591",
+            "status": "holding",
+            "role": "bypassed"
+          },
+          {
+            "id": 1305512,
+            "name": "PAUL TAIRA",
+            "status": "active",
+            "role": "unilevel_1"
+          },
+          {
+            "id": 5,
+            "name": "Michael Stern",
+            "status": "active",
+            "role": "unilevel_2"
+          },
+          {
+            "id": 2,
+            "name": "Quantum 3 Solution",
+            "status": "active",
+            "role": "unilevel_3"
+          }
+        ],
+        "lineups": [
+          {
+            "upline": {
+              "id": 1521844,
+              "name": "Colombo DiSalvatore Jr"
+            },
+            "line": {
+              "id": 1572568,
+              "name": "Maynard Stanley Jr"
+            },
+            "position": 1,
+            "size": 1,
+            "status": "qualifying",
+            "pf1_open": false,
+            "pf1_opened": null,
+            "rotations": [],
+            "entries": [
+              {
+                "pos": 1,
+                "id": 1572568,
+                "name": "Maynard Stanley Jr",
+                "joined": "2026-09-24 15:07:45 UTC",
+                "how": "claimed spot",
+                "via": null,
+                "role": "qualifying"
+              }
+            ]
+          },
+          {
+            "upline": {
+              "id": 1305512,
+              "name": "PAUL TAIRA"
+            },
+            "line": {
+              "id": 1521844,
+              "name": "Colombo DiSalvatore Jr"
+            },
+            "position": 2,
+            "size": 10,
+            "status": "qualifying",
+            "pf1_open": true,
+            "pf1_opened": {
+              "at": "2026-09-19 03:03:26 UTC",
+              "by": "Harrison Scott Wallace"
+            },
+            "rotations": [],
+            "entries": [
+              {
+                "pos": 1,
+                "id": 1874303,
+                "name": "MICHAEL HALCHUK",
+                "joined": "2026-09-18 20:29:04 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-2591",
+                "role": "qualifying"
+              },
+              {
+                "pos": 2,
+                "id": 1521844,
+                "name": "Colombo DiSalvatore Jr",
+                "joined": "2026-09-19 00:52:54 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-2591",
+                "role": "qualifying"
+              },
+              {
+                "pos": 3,
+                "id": 1408900,
+                "name": "Harrison Scott Wallace",
+                "joined": "2026-09-19 03:03:26 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-2841",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 4,
+                "id": 1584090,
+                "name": "Steve Murrison",
+                "joined": "2026-09-19 03:05:04 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-1008",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 5,
+                "id": 1409539,
+                "name": "Verner Dixon",
+                "joined": "2026-09-19 15:57:31 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-2591",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 6,
+                "id": 1795048,
+                "name": "Steven Limanni",
+                "joined": "2026-09-19 17:49:59 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-2591",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 7,
+                "id": 1795744,
+                "name": "Fernando Saenz",
+                "joined": "2026-09-19 21:41:25 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-2591",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 8,
+                "id": 1522933,
+                "name": "Gisele Messina",
+                "joined": "2026-09-19 23:44:45 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-2591",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 9,
+                "id": 1312894,
+                "name": "Ronald Kung",
+                "joined": "2026-09-21 02:40:51 UTC",
+                "how": "claimed spot",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 10,
+                "id": 1312908,
+                "name": "DOMINIC DESANDRO",
+                "joined": "2026-09-23 00:18:06 UTC",
+                "how": "claimed spot",
+                "via": null,
+                "role": "pay_field_1"
+              }
+            ]
+          },
+          {
+            "upline": {
+              "id": 5,
+              "name": "Michael Stern"
+            },
+            "line": {
+              "id": 1305512,
+              "name": "PAUL TAIRA"
+            },
+            "position": 1,
+            "size": 12,
+            "status": "qualifying",
+            "pf1_open": true,
+            "pf1_opened": {
+              "at": "2026-09-18 23:45:22 UTC",
+              "by": "Quang N Dang"
+            },
+            "rotations": [],
+            "entries": [
+              {
+                "pos": 1,
+                "id": 1305512,
+                "name": "PAUL TAIRA",
+                "joined": "2026-09-18 18:56:16 UTC",
+                "how": "claimed spot",
+                "via": null,
+                "role": "qualifying"
+              },
+              {
+                "pos": 2,
+                "id": 2116241,
+                "name": "Brennys Alexander Aguilar",
+                "joined": "2026-09-18 21:08:46 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-68963",
+                "role": "qualifying"
+              },
+              {
+                "pos": 3,
+                "id": 1497180,
+                "name": "Quang N Dang",
+                "joined": "2026-09-18 23:45:22 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-274",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 4,
+                "id": 1502926,
+                "name": "Regi King",
+                "joined": "2026-09-19 01:02:26 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-4064",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 5,
+                "id": 2608713,
+                "name": "Leszek Kudla",
+                "joined": "2026-09-19 15:20:33 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 6,
+                "id": 2608714,
+                "name": "Leszek Kudla",
+                "joined": "2026-09-19 15:24:08 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 7,
+                "id": 2608719,
+                "name": "Ray Simmons",
+                "joined": "2026-09-19 18:55:02 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 8,
+                "id": 2608731,
+                "name": "James F Esposito",
+                "joined": "2026-09-22 16:53:04 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 9,
+                "id": 1415020,
+                "name": "Michael Murphy",
+                "joined": "2026-09-25 00:20:09 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-3326",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 10,
+                "id": 1312674,
+                "name": "Tom Beauchamp",
+                "joined": "2026-09-25 04:48:24 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-2886",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 11,
+                "id": 1363831,
+                "name": "Ronald R Stewart",
+                "joined": "2026-09-25 13:43:42 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-3326",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 12,
+                "id": 1305511,
+                "name": "Mike Reid",
+                "joined": "2026-10-07 15:03:34 UTC",
+                "how": "claimed spot",
+                "via": null,
+                "role": "pay_field_1"
+              }
+            ]
+          },
+          {
+            "upline": {
+              "id": 2,
+              "name": "Quantum 3 Solution"
+            },
+            "line": {
+              "id": 5,
+              "name": "Michael Stern"
+            },
+            "top": true
+          }
+        ],
+        "pay_fields": [
+          {
+            "field": 1,
+            "last": 5,
+            "to": null,
+            "amount": 1400,
+            "why": "the line is a qualifying place for every upline below the top position"
+          }
+        ],
+        "cascade": [],
+        "owners_pool": 1000,
+        "read_from_live": "2026-11-25"
+      }
+    },
+    {
+      "lead": 64,
+      "lines": [
+        {
+          "line": "direct",
+          "payee": 2608715,
+          "amount": 1000,
+          "reason": "Martin Dessureault's own purchase; you are his sponsor"
+        },
+        {
+          "line": "unilevel_1",
+          "payee": 2608714,
+          "amount": 200,
+          "reason": "Martin Dessureault bought under Denis St Pierre"
+        },
+        {
+          "line": "unilevel_2",
+          "payee": 5,
+          "amount": 100,
+          "reason": "Martin Dessureault bought two levels below you, under Denis St Pierre"
+        },
+        {
+          "line": "pay_field_1",
+          "payee": 2608715,
+          "amount": 500,
+          "reason": "Martin Dessureault is #3 of 9 in your lineup after the 25 Oct rotation (Pay Field 1 team)"
+        },
+        {
+          "line": "pay_field_2",
+          "payee": 2608714,
+          "amount": 250,
+          "reason": "Denis St Pierre is #4 of 4 in your lineup; his own Pay Field 1 is open, which opens your Pay Field 2"
+        },
+        {
+          "line": "pay_field_3",
+          "payee": 5,
+          "amount": 250,
+          "reason": "Leszek Kudla is #5 of 14 in your lineup; Leszek and Denis St Pierre have Pay Field 1 open, which opens your Pay Field 3"
+        },
+        {
+          "line": "operations",
+          "amount": 200,
+          "reason": "Kept by Q3 for operating costs"
+        }
+      ],
+      "evidence": {
+        "order": {
+          "lead": 64,
+          "came_in": "2026-10-28 21:24:05 UTC",
+          "buyer": {
+            "id": 2608721,
+            "name": "Martin Dessureault"
+          },
+          "kind": "own purchase"
+        },
+        "rule": "Lineups in order of when each person officially joined (claimed their spot or signed up); unclaimed spots skipped. Places 1-2 qualifying, 3+ Pay Field 1. Front place moves to the end on the 25th of each month from 2026-10-25. Pay Field 1 open with 3 or more in the lineup; each further field opens for each person inside your Pay Field 1 lines with their own Pay Field 1 open.",
+        "upline": [
+          {
+            "id": 2608721,
+            "name": "Martin Dessureault",
+            "status": "active",
+            "role": "buyer"
+          },
+          {
+            "id": 2608715,
+            "name": "Denis St Pierre",
+            "status": "active",
+            "role": "direct"
+          },
+          {
+            "id": 2608714,
+            "name": "Leszek Kudla",
+            "status": "active",
+            "role": "unilevel_1"
+          },
+          {
+            "id": 5,
+            "name": "Michael Stern",
+            "status": "active",
+            "role": "unilevel_2"
+          },
+          {
+            "id": 2,
+            "name": "Quantum 3 Solution",
+            "status": "active",
+            "role": "unilevel_3"
+          }
+        ],
+        "lineups": [
+          {
+            "upline": {
+              "id": 2608715,
+              "name": "Denis St Pierre"
+            },
+            "line": {
+              "id": 2608721,
+              "name": "Martin Dessureault"
+            },
+            "position": 3,
+            "size": 9,
+            "status": "pay_field_1",
+            "pf1_open": true,
+            "pf1_opened": {
+              "at": "2026-09-19 19:25:03 UTC",
+              "by": "Dr Janet Franco"
+            },
+            "rotations": [
+              {
+                "on": "2026-10-25",
+                "moved": "Jeffery Richards"
+              }
+            ],
+            "entries": [
+              {
+                "pos": 1,
+                "id": 2608718,
+                "name": "Wesley Livinstone",
+                "joined": "2026-09-19 18:44:09 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "qualifying"
+              },
+              {
+                "pos": 2,
+                "id": 2608720,
+                "name": "Dr Janet Franco",
+                "joined": "2026-09-19 19:25:03 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "qualifying"
+              },
+              {
+                "pos": 3,
+                "id": 2608721,
+                "name": "Martin Dessureault",
+                "joined": "2026-09-19 19:26:14 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 4,
+                "id": 2608723,
+                "name": "Alan Raitt",
+                "joined": "2026-09-19 22:12:26 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 5,
+                "id": 2608746,
+                "name": "Sherri Elliot",
+                "joined": "2026-09-25 17:13:48 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 6,
+                "id": 2608749,
+                "name": "Sandy Pallett",
+                "joined": "2026-09-25 19:39:39 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 7,
+                "id": 2608770,
+                "name": "Anthony Freeman",
+                "joined": "2026-10-20 20:30:44 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 8,
+                "id": 2608772,
+                "name": "Keith Reid",
+                "joined": "2026-10-24 02:24:34 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 9,
+                "id": 2608716,
+                "name": "Jeffery Richards",
+                "joined": "2026-09-19 16:57:35 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              }
+            ]
+          },
+          {
+            "upline": {
+              "id": 2608714,
+              "name": "Leszek Kudla"
+            },
+            "line": {
+              "id": 2608715,
+              "name": "Denis St Pierre"
+            },
+            "position": 4,
+            "size": 4,
+            "status": "pay_field_1",
+            "pf1_open": true,
+            "pf1_opened": {
+              "at": "2026-10-06 10:50:49 UTC",
+              "by": "Mr. Terrence Kohler Sr."
+            },
+            "rotations": [
+              {
+                "on": "2026-10-25",
+                "moved": "Denis St Pierre"
+              }
+            ],
+            "entries": [
+              {
+                "pos": 1,
+                "id": 2608753,
+                "name": "Dr. Ralph Johnson",
+                "joined": "2026-09-29 10:49:17 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "qualifying"
+              },
+              {
+                "pos": 2,
+                "id": 2608763,
+                "name": "Mr. Terrence Kohler Sr.",
+                "joined": "2026-10-06 10:50:49 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "qualifying"
+              },
+              {
+                "pos": 3,
+                "id": 2608766,
+                "name": "Dr. Xzavier VonRueden",
+                "joined": "2026-10-11 09:53:12 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 4,
+                "id": 2608715,
+                "name": "Denis St Pierre",
+                "joined": "2026-09-19 15:42:25 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              }
+            ]
+          },
+          {
+            "upline": {
+              "id": 5,
+              "name": "Michael Stern"
+            },
+            "line": {
+              "id": 2608714,
+              "name": "Leszek Kudla"
+            },
+            "position": 5,
+            "size": 14,
+            "status": "pay_field_1",
+            "pf1_open": true,
+            "pf1_opened": {
+              "at": "2026-09-18 23:45:22 UTC",
+              "by": "Quang N Dang"
+            },
+            "rotations": [
+              {
+                "on": "2026-10-25",
+                "moved": "PAUL TAIRA"
+              }
+            ],
+            "entries": [
+              {
+                "pos": 1,
+                "id": 2116241,
+                "name": "Brennys Alexander Aguilar",
+                "joined": "2026-09-18 21:08:46 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-68963",
+                "role": "qualifying"
+              },
+              {
+                "pos": 2,
+                "id": 1497180,
+                "name": "Quang N Dang",
+                "joined": "2026-09-18 23:45:22 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-274",
+                "role": "qualifying"
+              },
+              {
+                "pos": 3,
+                "id": 1502926,
+                "name": "Regi King",
+                "joined": "2026-09-19 01:02:26 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-4064",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 4,
+                "id": 2608713,
+                "name": "Leszek Kudla",
+                "joined": "2026-09-19 15:20:33 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 5,
+                "id": 2608714,
+                "name": "Leszek Kudla",
+                "joined": "2026-09-19 15:24:08 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 6,
+                "id": 2608719,
+                "name": "Ray Simmons",
+                "joined": "2026-09-19 18:55:02 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 7,
+                "id": 2608731,
+                "name": "James F Esposito",
+                "joined": "2026-09-22 16:53:04 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 8,
+                "id": 1415020,
+                "name": "Michael Murphy",
+                "joined": "2026-09-25 00:20:09 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-3326",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 9,
+                "id": 1312674,
+                "name": "Tom Beauchamp",
+                "joined": "2026-09-25 04:48:24 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-2886",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 10,
+                "id": 1363831,
+                "name": "Ronald R Stewart",
+                "joined": "2026-09-25 13:43:42 UTC",
+                "how": "claimed spot",
+                "via": "Spot iHub-3326",
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 11,
+                "id": 1305511,
+                "name": "Mike Reid",
+                "joined": "2026-10-07 15:03:34 UTC",
+                "how": "claimed spot",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 12,
+                "id": 2608771,
+                "name": "Ann Rodgers",
+                "joined": "2026-10-23 15:52:51 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 13,
+                "id": 2608773,
+                "name": "Leon Edwards",
+                "joined": "2026-10-24 03:50:53 UTC",
+                "how": "signed up",
+                "via": null,
+                "role": "pay_field_1"
+              },
+              {
+                "pos": 14,
+                "id": 1305512,
+                "name": "PAUL TAIRA",
+                "joined": "2026-09-18 18:56:16 UTC",
+                "how": "claimed spot",
+                "via": null,
+                "role": "pay_field_1"
+              }
+            ]
+          },
+          {
+            "upline": {
+              "id": 2,
+              "name": "Quantum 3 Solution"
+            },
+            "line": {
+              "id": 5,
+              "name": "Michael Stern"
+            },
+            "top": true
+          }
+        ],
+        "pay_fields": [
+          {
+            "field": 1,
+            "to": {
+              "id": 2608715,
+              "name": "Denis St Pierre"
+            },
+            "amount": 500,
+            "why": "Martin Dessureault is #3 of 9 in Denis St Pierre's lineup (Pay Field 1 team)"
+          },
+          {
+            "field": 2,
+            "to": {
+              "id": 2608714,
+              "name": "Leszek Kudla"
+            },
+            "amount": 250,
+            "why": "Denis St Pierre is #4 of 4 in Leszek Kudla's lineup (Pay Field 1 team)"
+          },
+          {
+            "field": 3,
+            "to": {
+              "id": 5,
+              "name": "Michael Stern"
+            },
+            "amount": 250,
+            "why": "Leszek Kudla is #5 of 14 in Michael Stern's lineup (Pay Field 1 team)"
+          },
+          {
+            "field": 4,
+            "last": 5,
+            "to": null,
+            "amount": 400,
+            "why": "the next pay field owner up is the top position"
+          }
+        ],
+        "cascade": [
+          {
+            "owner": "Leszek Kudla",
+            "field": 2,
+            "opened_by": [
+              "Denis St Pierre"
+            ]
+          },
+          {
+            "owner": "Michael Stern",
+            "field": 3,
+            "opened_by": [
+              "Denis St Pierre",
+              "Leszek Kudla"
+            ]
+          }
+        ],
+        "owners_pool": 0,
+        "read_from_live": "2026-11-25"
+      }
+    }
+  ]
+}

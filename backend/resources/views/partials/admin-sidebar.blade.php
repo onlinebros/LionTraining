@@ -289,6 +289,12 @@
                                    class="{{ request()->routeIs('admin.commission-payouts.*') ? 'active' : '' }}">Payouts</a></li>
                             <li><a href="{{ route('admin.commission-clawbacks.index') }}"
                                    class="{{ request()->routeIs('admin.commission-clawbacks.*') ? 'active' : '' }}">Clawbacks</a></li>
+                            @if(auth()->user()?->isSuperAdmin())
+                            <li><a href="{{ route('admin.commission-split.index') }}"
+                                   class="{{ request()->routeIs('admin.commission-split.*') ? 'active' : '' }}">Commission Split</a></li>
+                            <li><a href="{{ route('admin.commission-operations.index') }}"
+                                   class="{{ request()->routeIs('admin.commission-operations.*') ? 'active' : '' }}">Operations Reserve</a></li>
+                            @endif
                         </ul>
                     </li>
 

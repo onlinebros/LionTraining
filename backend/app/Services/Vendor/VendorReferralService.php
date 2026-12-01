@@ -7,6 +7,7 @@ use App\Models\CommissionLedger;
 use App\Models\CrmContact;
 use App\Models\User;
 use App\Models\VendorLead;
+use App\Services\Commission\OrderAllocator;
 use App\Support\Vendors;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -29,6 +30,7 @@ class VendorReferralService
     public function __construct(
         private readonly PurchaseAttribution $attribution,
         private readonly PromotionBonuses $bonuses,
+        private readonly OrderAllocator $allocator,
     ) {}
 
     /**
@@ -400,12 +402,16 @@ class VendorReferralService
                     'status' => 'voided',
                     'notes'  => trim((string) $ledger->notes."\nVoided: vendor refunded {$lead->public_ref}."),
                 ])->save();
-            } elseif ($ledger !== null) {
+            } elseif ($ledger !== null && $ledger->status !== 'voided') {
                 Log::warning('Vendor refund on an already-approved commission — clawback required', [
                     'lead'   => $lead->public_ref,
                     'ledger' => $ledger->id,
                 ]);
             }
+
+            // An order split under the commission plan has a credit per line,
+            // and an operations reserve credit; all of them follow the refund.
+            $this->allocator->voidForRefund($lead);
 
             return $lead;
         });

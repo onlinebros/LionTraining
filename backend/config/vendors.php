@@ -319,8 +319,14 @@ return [
             |
             */
 
+            // PlasmaGuard orders are paid under the commission plan (direct,
+            // unilevel, pay fields, owners' pool, operations reserve), recorded
+            // per order by `commission:allocate`. There is no flat percentage:
+            // the 10% credit was never the plan (owners, 2026-11-25), so the
+            // rate is fixed at 0 and no longer read from the environment. A new
+            // order waits on the vendor reconciliation list until it is split.
             'commission' => [
-                'rate'          => (float) env('PLASMAGUARD_COMMISSION_RATE', 0.10),
+                'rate'          => 0.0,
                 'basis'         => env('PLASMAGUARD_COMMISSION_BASIS', 'revenue_share'),  // revenue_share | order_total
                 'clawback_days' => (int) env('PLASMAGUARD_CLAWBACK_DAYS', 60),
                 'plan_key'      => env('PLASMAGUARD_COMMISSION_PLAN'),
