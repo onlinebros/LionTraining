@@ -141,7 +141,8 @@ return [
         // than one, Get Paid asks before creating the account (its country is
         // permanent). A US platform can pay out to the US, UK, EEA, Canada and
         // Switzerland under the full service agreement; anywhere else needs
-        // Global Payouts. Cross-border payouts must also be on for the platform.
+        // Global Payouts. Non-US accounts must request card_payments with
+        // transfers (StripeConnectService::requestedCapabilities).
         'countries' => array_values(array_filter(array_map(
             fn ($code) => strtoupper(trim($code)),
             explode(',', (string) env('STRIPE_CONNECT_COUNTRIES', 'US,CA')),

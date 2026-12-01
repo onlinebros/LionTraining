@@ -43,8 +43,11 @@ use Stripe\Exception\ApiErrorException;
  * An account's country is fixed when it is created and decides Stripe's whole
  * form (ID, tax number, bank format). The partner chooses it on Get Paid from
  * `stripe.connect.countries`. Accounts outside the US are cross-border payouts
- * under the full service agreement (the recipient agreement rules
- * cross-border out), and get no 1099 capability, which is US-only.
+ * under the full service agreement (Stripe refuses `recipient` for a US
+ * platform opening Canadian accounts), which obliges them to request
+ * `card_payments` alongside `transfers`. They get no 1099 capability, which is
+ * US-only. Checked in test mode 2026-11-30: a CA account created this way
+ * onboarded and received a USD transfer as CAD.
  *
  * ── Business type is the partner's choice ─────────────────────────────────────
  * Accounts are created without `business_type`, so Stripe's form opens on the
@@ -267,6 +270,14 @@ class StripeConnectService
     private function requestedCapabilities(string $country): array
     {
         $capabilities = ['transfers' => ['requested' => true]];
+
+        // Outside the US, Stripe refuses `transfers` on its own under the full
+        // agreement ("request the card_payments capability along with
+        // transfers"), and a US platform can't use `recipient` for Canada. So a
+        // non-US account asks for both; we still only ever send it transfers.
+        if ($country !== 'US') {
+            $capabilities['card_payments'] = ['requested' => true];
+        }
 
         if (config('stripe.connect.tax_reporting') && $country === 'US') {
             $capabilities[self::TAX_CAPABILITY] = ['requested' => true];

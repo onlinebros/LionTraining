@@ -135,6 +135,8 @@ class StripeConnectTest extends TestCase
 
         $this->assertSame('true', $params['capabilities']['transfers']['requested']);
         $this->assertSame('true', $params['capabilities'][StripeConnectService::TAX_CAPABILITY]['requested']);
+        // A US account takes transfers alone; card_payments is only for non-US ones.
+        $this->assertArrayNotHasKey('card_payments', $params['capabilities']);
 
         // Stripe reviews these: the company site, never a referral link.
         $this->assertSame('https://q3.life', $params['business_profile']['url']);
@@ -183,7 +185,9 @@ class StripeConnectTest extends TestCase
         $this->assertSame('true', $params['capabilities']['transfers']['requested']);
         $this->assertArrayNotHasKey(StripeConnectService::TAX_CAPABILITY, $params['capabilities']);
 
-        // Cross-border payouts need the full agreement; `recipient` rules them out.
+        // Stripe refuses `recipient` for US platform → CA, and refuses `transfers`
+        // alone under the full agreement there, so card_payments rides along.
+        $this->assertSame('true', $params['capabilities']['card_payments']['requested']);
         $this->assertArrayNotHasKey('tos_acceptance', $params);
         $this->assertSame('CA', $user->fresh()->connect_country);
     }
