@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\CommissionClawbackController;
 use App\Http\Controllers\Admin\CommissionLedgerController;
 use App\Http\Controllers\Admin\CommissionPayoutController;
 use App\Http\Controllers\Admin\CommissionPlanController;
+use App\Http\Controllers\Admin\CommissionAllocationController;
+use App\Http\Controllers\Admin\OperationsReserveController;
 use App\Http\Controllers\Admin\CrmActivityController;
 use App\Http\Controllers\Admin\CrmContactController;
 use App\Http\Controllers\Admin\CrmDashboardController;
@@ -821,6 +823,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/{commissionPayout}/send-transfer',    [CommissionPayoutController::class, 'sendTransfer'])->name('send-transfer');
             Route::post('/{commissionPayout}/reverse-transfer', [CommissionPayoutController::class, 'reverseTransfer'])->name('reverse-transfer');
             Route::delete('/{commissionPayout}',         [CommissionPayoutController::class, 'cancel'])->name('cancel');
+        });
+
+        // Who is owed what from vendor orders under the commission plan, and
+        // each order's audit trail. Owners only.
+        Route::get('commission-split', [CommissionAllocationController::class, 'index'])
+            ->middleware('super_admin')->name('commission-split.index');
+        Route::get('commission-split/{vendorLead}', [CommissionAllocationController::class, 'show'])
+            ->middleware('super_admin')->name('commission-split.show');
+
+        // The operations reserve: $200 kept from each order, the company's
+        // expenses, and who is owed for fronting them. Owners only.
+        Route::prefix('commission-operations')->name('commission-operations.')->middleware('super_admin')->group(function () {
+            Route::get('/',                       [OperationsReserveController::class, 'index'])->name('index');
+            Route::post('/expenses',              [OperationsReserveController::class, 'store'])->name('store');
+            Route::post('/expenses/{expense}/reimburse', [OperationsReserveController::class, 'reimburse'])->name('reimburse');
+            Route::post('/expenses/{expense}/void',      [OperationsReserveController::class, 'void'])->name('void');
         });
 
         Route::prefix('commission-clawbacks')->name('commission-clawbacks.')->group(function () {
