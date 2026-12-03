@@ -98,13 +98,6 @@
                             {{ $sub->last_synced_at?->diffForHumans() ?? 'never' }}
                         </td>
                         <td class="text-end text-nowrap">
-                            @if($sub->isCommissionHold())
-                                <form method="POST" action="{{ route('admin.billing.subscriptions.start-billing', $sub) }}" class="d-inline"
-                                      onsubmit="return confirm('Start billing for this partner now? They will be charged when the training program opens, or today if it already has.')">
-                                    @csrf
-                                    <button class="btn btn-sm btn-outline-primary py-0">Start billing</button>
-                                </form>
-                            @endif
                             <form method="POST" action="{{ route('admin.billing.subscriptions.sync', $sub) }}" class="d-inline">
                                 @csrf
                                 <button class="btn btn-sm btn-outline-secondary py-0">Sync</button>

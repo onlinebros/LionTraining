@@ -22,16 +22,15 @@ class EnsureTrainingUnlocked
             return $next($request);
         }
 
-        $message = 'Your training opens once your Training Program billing starts. Start now below, or it starts automatically when your paid commissions reach $'
-            . number_format((float) config('stripe.subscription.commission_threshold', 200)) . '.';
+        $message = 'The training program is not open yet. When it opens, joining will be your choice.';
 
         if ($request->expectsJson()) {
             return response()->json([
                 'message'  => $message,
-                'redirect' => route('member.billing.index'),
+                'redirect' => route('member.training-program'),
             ], 403);
         }
 
-        return redirect()->route('member.billing.index')->with('status', $message);
+        return redirect()->route('member.training-program')->with('status', $message);
     }
 }

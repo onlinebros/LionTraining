@@ -8,11 +8,13 @@ use App\Models\User;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Starts billing for "wait for my commissions" partners once their paid
- * commissions add up to the threshold.
+ * Upkeep for "wait for my commissions" holds.
  *
- * Runs from a queued job after every payout is marked paid, and again from the
- * daily `billing:commission-holds` sweep in case a job was lost.
+ * Until 2026-12-03 a hold started billing once a partner's paid commissions
+ * reached the threshold. The owner decided then that nobody is charged for the
+ * membership automatically: partners opt in when the training program opens.
+ * So nothing here starts billing any more; a hold that still exists is only
+ * pushed back out before Stripe's trial limit would end it and charge.
  */
 class CommissionBillingTrigger
 {
@@ -36,27 +38,6 @@ class CommissionBillingTrigger
     public function threshold(): float
     {
         return (float) config('stripe.subscription.commission_threshold', 200);
-    }
-
-    /** @return bool whether billing was started */
-    public function check(User $user): bool
-    {
-        $subscription = $user->subscriptions()->commissionHolds()->latest('id')->first();
-
-        if ($subscription === null || $this->paidTotal($user) < $this->threshold()) {
-            return false;
-        }
-
-        $this->billing->startBillingOnLaunchSchedule($subscription);
-
-        $subscription->forceFill(['billing_trigger_met_at' => now()])->save();
-
-        Log::info('Commission threshold reached; membership billing started', [
-            'user_id'         => $user->id,
-            'subscription_id' => $subscription->id,
-        ]);
-
-        return true;
     }
 
     /**

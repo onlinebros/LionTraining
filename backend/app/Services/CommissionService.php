@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Jobs\CheckCommissionBillingJob;
 use App\Models\CommissionClawback;
 use App\Models\CommissionLedger;
 use App\Models\CommissionPayout;
@@ -186,9 +185,9 @@ class CommissionService
 
             $payout->ledgerEntries()->update(['status' => 'paid']);
 
-            // A partner waiting on commissions may have just reached the
-            // billing threshold. Only once this payout is committed.
-            CheckCommissionBillingJob::dispatch($payout->earner_id)->afterCommit();
+            // Paying commissions never starts membership billing: since
+            // 2026-12-03 the membership is something a partner opts into
+            // when the training program opens, never charged automatically.
         });
     }
 

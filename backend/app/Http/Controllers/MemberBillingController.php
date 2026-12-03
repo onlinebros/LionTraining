@@ -6,7 +6,6 @@ use App\Exceptions\BillingException;
 use App\Models\PaymentMethod;
 use App\Models\Subscription;
 use App\Services\Stripe\BillingService;
-use App\Services\Stripe\CommissionBillingTrigger;
 use App\Services\Stripe\StripeClientFactory;
 use App\Support\Opportunity;
 use App\Support\Prelaunch;
@@ -28,7 +27,6 @@ class MemberBillingController extends Controller
     public function __construct(
         private readonly BillingService $billing,
         private readonly StripeClientFactory $stripe,
-        private readonly CommissionBillingTrigger $trigger,
     ) {}
 
     /** Card capture. Where the subscription gate sends an unsubscribed partner. */
@@ -156,29 +154,6 @@ class MemberBillingController extends Controller
             ->with('status', $this->statusFor($subscription));
     }
 
-    /**
-     * A partner waiting on commissions chooses to start billing now, which
-     * opens the training program.
-     */
-    public function startNow()
-    {
-        $subscription = auth()->user()->activeSubscription();
-
-        if ($subscription === null || ! $subscription->isCommissionHold()) {
-            return back()->withErrors(['subscription' => 'Your Training Program billing has already started.']);
-        }
-
-        try {
-            $subscription = $this->billing->startBillingOnLaunchSchedule($subscription);
-        } catch (ApiErrorException $e) {
-            Log::error('Start-now failed', ['user_id' => auth()->id(), 'error' => $e->getMessage()]);
-
-            return back()->withErrors(['subscription' => 'We could not start your Training Program. Please try again.']);
-        }
-
-        return back()->with('status', $this->statusFor($subscription));
-    }
-
     private function statusFor(Subscription $subscription): string
     {
         if ($subscription->billing_trigger === Subscription::TRIGGER_COMMISSION && $subscription->isCommissionHold()) {
@@ -202,8 +177,6 @@ class MemberBillingController extends Controller
 
         return view('member.billing.index', [
             'awaitingLaunch' => Prelaunch::endsAt() === null,
-            'threshold'      => $this->trigger->threshold(),
-            'commissionPaid' => $this->trigger->paidTotal($user),
             'user'           => $user,
             'subscription'   => $user->activeSubscription() ?? $user->subscriptions()->latest('id')->first(),
             'paymentMethods' => $user->paymentMethods()->orderByDesc('is_default')->get(),

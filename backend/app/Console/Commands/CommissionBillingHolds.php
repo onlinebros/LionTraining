@@ -8,25 +8,23 @@ use Illuminate\Console\Command;
 use Stripe\Exception\ApiErrorException;
 
 /**
- * Daily upkeep for "wait for my commissions" partners.
+ * Daily upkeep for "wait for my commissions" holds.
  *
- * Starts billing for anyone whose paid commissions have reached the threshold
- * (in case the job after their payout was lost), and pushes every other hold
- * back out before Stripe's two-year trial limit would end it and charge a
- * partner who was promised they would not be charged.
+ * Pushes every hold back out before Stripe's two-year trial limit would end it
+ * and charge a partner who was promised they would not be charged. It never
+ * starts billing: since 2026-12-03 the membership is opt-in only.
  */
 class CommissionBillingHolds extends Command
 {
     protected $signature = 'billing:commission-holds
                             {--dry-run : Show what would change without calling the provider}';
 
-    protected $description = 'Start billing for held partners who reached the commission threshold, and renew the rest';
+    protected $description = 'Push commission holds back out so none of them ever reaches a charge';
 
     public function handle(CommissionBillingTrigger $trigger): int
     {
         $holds = Subscription::query()->commissionHolds()->with('user')->orderBy('id')->get();
 
-        $started = 0;
         $renewed = 0;
         $failed  = 0;
 
@@ -41,20 +39,17 @@ class CommissionBillingHolds extends Command
 
             if ($this->option('dry-run')) {
                 $this->line(sprintf(
-                    '%s  paid $%.2f  hold ends %s%s',
+                    '%s  paid $%.2f  hold ends %s',
                     $user->email,
                     $paid,
                     $subscription->trial_ends_at?->toDateString() ?? '—',
-                    $paid >= $trigger->threshold() ? '  → would start billing' : '',
                 ));
 
                 continue;
             }
 
             try {
-                if ($trigger->check($user)) {
-                    $started++;
-                } elseif ($trigger->renew($subscription)) {
+                if ($trigger->renew($subscription)) {
                     $renewed++;
                 }
             } catch (ApiErrorException $e) {
@@ -69,7 +64,7 @@ class CommissionBillingHolds extends Command
             return self::SUCCESS;
         }
 
-        $this->info("{$holds->count()} hold(s): billing started for {$started}, renewed {$renewed}.");
+        $this->info("{$holds->count()} hold(s): renewed {$renewed}.");
 
         return $failed > 0 ? self::FAILURE : self::SUCCESS;
     }

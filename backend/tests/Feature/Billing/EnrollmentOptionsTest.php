@@ -194,75 +194,82 @@ class EnrollmentOptionsTest extends TestCase
         $this->enroll($held, Subscription::TRIGGER_COMMISSION);
 
         $this->actingAs($held)->get(route('member.training'))
-            ->assertRedirect(route('member.billing.index'));
+            ->assertRedirect(route('member.training-program'));
 
         $payer = $this->partner();
         $this->enroll($payer, Subscription::TRIGGER_LAUNCH);
 
         $response = $this->actingAs($payer)->get(route('member.training'));
-        $this->assertNotSame(route('member.billing.index'), $response->headers->get('Location'));
+        $this->assertNotSame(route('member.training-program'), $response->headers->get('Location'));
     }
 
-    public function test_billing_starts_once_paid_commissions_add_up_to_the_threshold(): void
+    /*
+     * 2026-12-03, owner: nobody is charged for the membership automatically.
+     * Partners opt in when the training program opens, so paying commissions,
+     * however much, never starts billing, and there is no "start now" button
+     * for a member or an admin.
+     */
+    public function test_paid_commissions_never_start_billing(): void
     {
+        // Launch day already passed: under the old rule this charged at once.
         config(['prelaunch.ends_at' => '2026-09-01 09:00:00']);
 
         $user = $this->partner();
         $subscription = $this->enroll($user, Subscription::TRIGGER_COMMISSION);
 
         $this->paidPayout($user, 120);
-        $this->assertTrue($subscription->fresh()->isCommissionHold());
-
         $this->paidPayout($user, 80);
+        $this->paidPayout($user, 1500);
 
         $subscription->refresh();
-        $this->assertFalse($subscription->isCommissionHold());
-        $this->assertSame('active', $subscription->status);
-        $this->assertSame(Subscription::TRIGGER_LAUNCH, $subscription->billing_trigger);
-        $this->assertNotNull($subscription->billing_trigger_met_at);
-        $this->assertFalse($user->fresh()->isOnCommissionHold());
-    }
-
-    public function test_reaching_the_threshold_before_launch_waits_for_launch_day(): void
-    {
-        config(['prelaunch.ends_at' => '2026-10-01 09:00:00']);
-
-        $user = $this->partner();
-        $subscription = $this->enroll($user, Subscription::TRIGGER_COMMISSION);
-
-        $this->paidPayout($user, 250);
-
-        $subscription->refresh();
+        $this->assertTrue($subscription->isCommissionHold());
         $this->assertSame('trialing', $subscription->status);
-        $this->assertSame(Subscription::TRIGGER_LAUNCH, $subscription->billing_trigger);
-        $this->assertTrue($subscription->trial_ends_at->equalTo(Carbon::parse('2026-10-01 09:00:00')));
+        $this->assertSame(Subscription::TRIGGER_COMMISSION, $subscription->billing_trigger);
+        $this->assertNull($subscription->billing_trigger_met_at);
+        $this->assertNotContains('now', array_column(
+            $this->stripe->paramsFor('post', "/v1/subscriptions/{$subscription->provider_subscription_id}"),
+            'trial_end',
+        ));
     }
 
-    public function test_a_reversed_transfer_does_not_count_toward_the_threshold(): void
+    public function test_there_is_no_start_now_for_members_or_admins(): void
+    {
+        $this->assertFalse(\Illuminate\Support\Facades\Route::has('member.billing.start-now'));
+        $this->assertFalse(\Illuminate\Support\Facades\Route::has('admin.billing.subscriptions.start-billing'));
+
+        $user = $this->partner();
+        $this->enroll($user, Subscription::TRIGGER_COMMISSION);
+
+        $status = $this->actingAs($user)->post('/member/billing/start-now')->status();
+        $this->assertContains($status, [404, 405]);
+    }
+
+    public function test_a_cancelled_member_is_told_they_are_not_signed_up(): void
     {
         $user = $this->partner();
-        $subscription = $this->enroll($user, Subscription::TRIGGER_COMMISSION);
+        $subscription = $this->enroll($user, Subscription::TRIGGER_LAUNCH);
+        $subscription->forceFill(['status' => 'canceled', 'canceled_at' => now(), 'ended_at' => now()])->save();
 
-        $payout = CommissionPayout::create([
-            'earner_id' => $user->id, 'total_amount' => 300, 'status' => 'paid', 'transfer_status' => 'reversed',
-        ]);
-        $this->paidPayout($user, 50);
-
-        $this->assertTrue($subscription->fresh()->isCommissionHold());
-        $this->assertNotNull($payout->id);
+        $this->actingAs($user)->get(route('member.billing.index'))
+            ->assertOk()
+            ->assertSee('You are not signed up for the Training Program, and nothing is being charged.')
+            ->assertSee('joining will be your choice', false)
+            ->assertDontSee('Start the Training Program again')
+            ->assertDontSee('Cancel Training Program');
     }
 
-    public function test_partner_can_choose_to_start_now(): void
+    public function test_daily_sweep_never_starts_billing(): void
     {
         config(['prelaunch.ends_at' => '2026-09-01 09:00:00']);
 
         $user = $this->partner();
         $subscription = $this->enroll($user, Subscription::TRIGGER_COMMISSION);
+        CommissionPayout::create(['earner_id' => $user->id, 'total_amount' => 500, 'status' => 'paid']);
 
-        $this->actingAs($user)->post(route('member.billing.start-now'))->assertSessionHasNoErrors();
+        $this->artisan('billing:commission-holds')->assertSuccessful();
 
-        $this->assertSame('now', collect($this->stripe->paramsFor('post', "/v1/subscriptions/{$subscription->provider_subscription_id}"))->last()['trial_end']);
-        $this->assertSame('active', $subscription->fresh()->status);
+        $this->assertTrue($subscription->fresh()->isCommissionHold());
+        $this->assertSame('trialing', $subscription->fresh()->status);
     }
 
     public function test_daily_sweep_renews_holds_near_stripes_limit(): void

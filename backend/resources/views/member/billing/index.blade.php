@@ -22,7 +22,11 @@
             <div class="card-header py-3"><h6 class="mb-0 fw-bold">Training Program</h6></div>
             <div class="card-body">
 
-                @if($subscription)
+                {{-- Since 2026-12-03 nobody is charged for the membership unless they
+                     opt in when the training program opens. A subscription that
+                     has ended (all of them were cancelled that day) is shown the
+                     same as none: not signed up, nothing to pay. --}}
+                @if($subscription && ! $subscription->ended_at && $subscription->status !== 'canceled')
                     @php
                         $badge = match($subscription->status) {
                             'active', 'trialing' => 'success',
@@ -45,14 +49,7 @@
 
                     @if($subscription->isCommissionHold())
                         <div class="alert alert-light border small">
-                            You chose to wait until you've been paid ${{ number_format($threshold) }} in commissions.
-                            Paid so far: <strong>${{ number_format($commissionPaid, 2) }}</strong>.
-                            The training program opens when your billing starts.
-                            <form method="POST" action="{{ route('member.billing.start-now') }}" class="mt-2"
-                                  onsubmit="return confirm('Start your Training Program billing now? This opens your training access.')">
-                                @csrf
-                                <button class="btn btn-sm btn-primary">Start my Training Program now</button>
-                            </form>
+                            You are not being charged. Your commissions never start a charge.
                         </div>
                     @endif
 
@@ -64,7 +61,7 @@
 
                         @if($subscription->isCommissionHold())
                             <dt class="col-5 text-muted fw-normal">First charge</dt>
-                            <dd class="col-7">When your paid commissions reach ${{ number_format($threshold) }}</dd>
+                            <dd class="col-7">None</dd>
                         @elseif($subscription->status === 'trialing' && $subscription->is_prelaunch_trial && $awaitingLaunch)
                             <dt class="col-5 text-muted fw-normal">First charge</dt>
                             <dd class="col-7">As soon as the training program is ready</dd>
@@ -91,13 +88,15 @@
                                 @csrf
                                 <button class="btn btn-sm btn-outline-danger">Cancel Training Program</button>
                             </form>
-                        @else
-                            <a href="{{ route('member.billing.start') }}" class="btn btn-sm btn-primary">Start the Training Program again</a>
                         @endif
                     </div>
                 @else
-                    <p class="text-muted mb-3">No Training Program subscription yet.</p>
-                    <a href="{{ route('member.billing.start') }}" class="btn btn-primary btn-sm">Add the Training Program</a>
+                    <p class="mb-2">You are not signed up for the Training Program, and nothing is being charged.</p>
+                    <p class="text-muted small mb-3">
+                        When the training program opens, joining will be your choice. Your partner account,
+                        referral link and commissions don't depend on it.
+                    </p>
+                    <a href="{{ route('member.training-program') }}" class="btn btn-outline-primary btn-sm">About the Training Program</a>
                 @endif
             </div>
         </div>

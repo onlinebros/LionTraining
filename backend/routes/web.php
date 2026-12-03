@@ -226,7 +226,6 @@ Route::prefix('member/billing')->name('member.billing.')->middleware('auth')->gr
     Route::delete('/card/{paymentMethod}', [MemberBillingController::class, 'removeCard'])->name('card.remove');
     Route::post('/cancel',      [MemberBillingController::class, 'cancel'])->name('cancel');
     Route::post('/resume',      [MemberBillingController::class, 'resume'])->name('resume');
-    Route::post('/start-now',   [MemberBillingController::class, 'startNow'])->middleware('throttle:10,60')->name('start-now');
 });
 
 // Also outside the gate: a partner held at card capture still needs to fix their
@@ -759,7 +758,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/subscriptions', [AdminBillingController::class, 'subscriptions'])->name('subscriptions');
             Route::post('/subscriptions/{subscription}/sync', [AdminBillingController::class, 'sync'])->name('subscriptions.sync');
             Route::post('/subscriptions/{subscription}/extend-trial', [AdminBillingController::class, 'extendTrial'])->name('subscriptions.extend-trial');
-            Route::post('/subscriptions/{subscription}/start-billing', [AdminBillingController::class, 'startBilling'])->name('subscriptions.start-billing');
 
             Route::get('/webhooks', [AdminBillingController::class, 'webhooks'])->name('webhooks');
             Route::post('/webhooks/{event}/replay', [AdminBillingController::class, 'replay'])->name('webhooks.replay');
